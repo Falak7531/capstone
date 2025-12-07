@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invest - Upstox</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Invest Page Specific Styles */
+        .invest-hero {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            text-align: center;
+        }
+
+        .invest-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .invest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .invest-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .invest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .invest-card h3 {
+            color: var(--upstox-purple);
+            margin-bottom: 1rem;
+        }
+
+        .btn-invest {
+            display: inline-block;
+            background: var(--upstox-purple);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 1rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .btn-invest:hover {
+            background: #5a2d8f;
+        }
+
+        @media (max-width: 768px) {
+            .invest-hero {
+                padding: 2rem 1rem;
+            }
+            
+            .invest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar flex">
+            <div class="navbar-left flex">
+                <a href="home.html" class="logo">upstox</a>
+                <div class="navbar-center flex">
+                    <a href="invest.html" class="active">Invest</a>
+                    <a href="#">Trade</a>
+                    <a href="#">News</a>
+                    <a href="#">Uplearn</a>
+                </div>
+            </div>
+            <div class="navbar-right flex">
+                <a href="#" class="demat-botton">Open Demat Account</a>
+                <a href="#" class="signin-botton">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="invest-hero">
+            <div class="invest-container">
+                <h1>Start Your Investment Journey</h1>
+                <p>Grow your wealth with smart investment options</p>
+                
+                <div class="invest-grid">
+                    <div class="invest-card">
+                        <h3>Stocks</h3>
+                        <p>Invest in shares of top companies and become a part owner of businesses you believe in.</p>
+                        <a href="#" class="btn-invest">Explore Stocks</a>
+                    </div>
+                    
+                    <div class="invest-card">
+                        <h3>Mutual Funds</h3>
+                        <p>Diversify your portfolio with professionally managed funds across various asset classes.</p>
+                        <a href="#" class="btn-invest">Explore Mutual Funds</a>
+                    </div>
+                    
+                    <div class="invest-card">
+                        <h3>IPOs</h3>
+                        <p>Get early access to upcoming IPOs and invest in companies at the ground level.</p>
+                        <a href="#" class="btn-invest">View Upcoming IPOs</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

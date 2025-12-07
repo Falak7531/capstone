@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6c36a9">
+    <title>About Us - Upstox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico">
+    <style>
+        .about-hero {
+            background: #f8f5ff;
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero h1 {
+            font-size: 2.5rem;
+            color: #2d1155;
+            margin-bottom: 15px;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0 80px;
+        }
+        
+        .about-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .about-card h3 {
+            color: #6c36a9;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .about-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #6c36a9;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #5a2d8c;
+            transform: translateY(-2px);
+        }
+        
+        .journey-section {
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .journey-section h2 {
+            font-size: 2rem;
+            color: #2d1155;
+            margin-bottom: 15px;
+        }
+        
+        .journey-section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #e0d6ff;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #6c36a9;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(108, 54, 169, 0.2);
+        }
+        
+        .left {
+            left: 0;
+            text-align: right;
+            padding-right: 70px;
+        }
+        
+        .right {
+            left: 50%;
+            padding-left: 70px;
+        }
+        
+        .left::after {
+            right: -10px;
+        }
+        
+        .right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-year {
+            color: #6c36a9;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content h3 {
+            margin: 10px 0;
+            color: #2d1155;
+            font-size: 1.3rem;
+        }
+        
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Graph Section */
+        .graph-section {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+        
+        .graph-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-top: 40px;
+        }
+        
+        .graph-title {
+            text-align: center;
+            color: #2d1155;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        .graph {
+            height: 300px;
+            position: relative;
+            margin: 60px 0;
+            border-left: 2px solid #e0d6ff;
+            border-bottom: 2px solid #e0d6ff;
+            padding-left: 40px;
+        }
+        
+        .graph-line {
+            position: absolute;
+            height: 2px;
+            background: #6c36a9;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .graph-point {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #6c36a9;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            bottom: 0;
+        }
+        
+        .graph-point::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(108, 54, 169, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .graph-label {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        .graph-value {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            font-weight: 600;
+            color: #6c36a9;
+            font-size: 0.9rem;
+        }
+        
+        .graph-dot-1 { left: 10%; bottom: 20%; }
+        .graph-dot-2 { left: 30%; bottom: 40%; }
+        .graph-dot-3 { left: 50%; bottom: 30%; }
+        .graph-dot-4 { left: 70%; bottom: 60%; }
+        .graph-dot-5 { left: 90%; bottom: 50%; }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 60px 20px 40px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                text-align: left;
+            }
+            
+            .left, .right {
+                left: 0;
+            }
+            
+            .left::after, .right::after {
+                left: 15px;
+            }
+            
+            .graph {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar flex">
+            <div class="navbar-left flex">
+                <a href="home.html" class="logo">upstox</a>
+                <div class="navbar-center flex">
+                    <a href="invest.html">Invest</a>
+                    <a href="trade.html">Trade</a>
+                    <a href="#">News</a>
+                    <a href="#">Uplearn</a>
+                    <a href="about.html" class="active">About us</a>
+                    <a href="#">Partner with us</a>
+                    <a href="#">Pricing</a>
+                </div>
+            </div>
+            <div class="navbar-right flex">
+                <a href="#" class="demat-botton">Open Demat Account</a>
+                <a href="#" class="signin-botton">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="about-container">
+            <h1>How do we achieve this?</h1>
+            <p>By making investing:</p>
+        </div>
+    </section>
+
+    <div class="about-container">
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Accessible</h3>
+                <p>Powerful mobile and desktop platform accessible to all Indians</p>
+                <a href="#" class="btn">Download App →</a>
+            </div>
+            <div class="about-card">
+                <h3>Affordable</h3>
+                <p>Pay just up to ₹20 for equity, F&O, commodity or currency orders and ₹0 on Mutual Funds and IPOs</p>
+                <a href="#" class="btn">See Pricing →</a>
+            </div>
+            <div class="about-card">
+                <h3>Simple</h3>
+                <p>Dedicated modes for investors and traders to support their individual needs and goals</p>
+                <a href="#" class="btn">Start Learning →</a>
+            </div>
+        </div>
+
+        <div class="journey-section">
+            <h2>Our Journey</h2>
+            <p>Take a walk down the memory lane, from Upstox's humble beginnings all the way to becoming one of India's largest trading platforms.</p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">2010</div>
+                    <h3>Its Official!</h3>
+                    <p>We receive our licence to begin our trading business in India under Upstox Securities Pvt. Ltd.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="timeline-year">2012</div>
+                    <h3>Start-UP</h3>
+                    <p>We enter the retail trading space becoming the first to launch unlimited trading plans</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">2014</div>
+                    <h3>₹4000 Cr+</h3>
+                    <p>Within 2 years, we hit a trading turnover of ₹4000 cr thanks to our loyal customer base</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="graph-section">
+            <h2 class="graph-title">Our Growth Journey</h2>
+            <div class="graph">
+                <div class="graph-line"></div>
+                <div class="graph-point graph-dot-1">
+                    <div class="graph-value">2010</div>
+                    <div class="graph-label">Founded</div>
+                </div>
+                <div class="graph-point graph-dot-2">
+                    <div class="graph-value">2012</div>
+                    <div class="graph-label">Retail Launch</div>
+                </div>
+                <div class="graph-point graph-dot-3">
+                    <div class="graph-value">2014</div>
+                    <div class="graph-label">₹4000Cr+</div>
+                </div>
+                <div class="graph-point graph-dot-4">
+                    <div class="graph-value">2016</div>
+                    <div class="graph-label">1M+ Users</div>
+                </div>
+                <div class="graph-point graph-dot-5">
+                    <div class="graph-value">2023</div>
+                    <div class="graph-label">1.3Cr+ Users</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 60px 0;">
+            <a href="#" class="btn">View Full Timeline</a>
+        </div>
+    </div>
+
+    <script>
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+            const navLinks = document.querySelectorAll('.navbar-center a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

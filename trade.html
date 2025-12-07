@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade - Upstox</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Trade Page Styles */
+        .trade-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .trade-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .trade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .trade-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .trade-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .trade-card h3 {
+            color: var(--upstox-purple);
+            margin-bottom: 1rem;
+        }
+
+        .btn-trade {
+            display: inline-block;
+            background: var(--upstox-purple);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .trade-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar flex">
+            <div class="navbar-left flex">
+                <a href="home.html" class="logo">upstox</a>
+                <div class="navbar-center flex">
+                    <a href="invest.html">Invest</a>
+                    <a href="trade.html" class="active">Trade</a>
+                    <a href="#">News</a>
+                    <a href="#">Uplearn</a>
+                </div>
+            </div>
+            <div class="navbar-right flex">
+                <a href="#" class="demat-botton">Open Demat Account</a>
+                <a href="#" class="signin-botton">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="trade-container">
+        <div class="trade-header">
+            <h1>Trade with Confidence</h1>
+            <p>Advanced trading platform with powerful tools</p>
+        </div>
+
+        <div class="trade-grid">
+            <div class="trade-card">
+                <h3>Equity Trading</h3>
+                <p>Trade in stocks with our lightning-fast platform and competitive pricing.</p>
+                <a href="#" class="btn-trade">Start Trading</a>
+            </div>
+
+            <div class="trade-card">
+                <h3>Futures & Options</h3>
+                <p>Hedge your positions or speculate with F&O trading.</p>
+                <a href="#" class="btn-trade">Explore F&O</a>
+            </div>
+
+            <div class="trade-card">
+                <h3>Commodities</h3>
+                <p>Diversify your portfolio with commodity trading.</p>
+                <a href="#" class="btn-trade">Trade Now</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
