@@ -1,71 +1,48 @@
-// Mobile menu toggle and dropdown functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const navItems = document.querySelectorAll('.nav-item');
-    const mobileMenuBtn = document.createElement('button');
-    const navbarCenter = document.querySelector('.navbar-center');
-    const navbarLeft = document.querySelector('.navbar-left');
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("emailError");
 
-    // Create mobile menu button
-    mobileMenuBtn.className = 'mobile-menu-btn';
-    mobileMenuBtn.innerHTML = '☰';
-    mobileMenuBtn.setAttribute('aria-label', 'Toggle menu');
-
-    // Add mobile menu button on mobile view
-    function updateMobileMenu() {
-        if (window.innerWidth <= 768) {
-            if (!document.querySelector('.mobile-menu-btn') && navbarLeft) {
-                navbarLeft.appendChild(mobileMenuBtn);
-            }
+emailInput.addEventListener("input", function () {
+    if (!emailInput.value.includes("@")) {
+         emailError.textContent = "Email should contain @";
         } else {
-            if (document.querySelector('.mobile-menu-btn')) {
-                mobileMenuBtn.remove();
-            }
-            // Reset menu state on desktop
-            if (navbarCenter) {
-                navbarCenter.classList.remove('mobile-visible');
-            }
-        }
+            emailError.textContent = "";
+    }
+});
+
+(function () {
+    const passwordInput = document.getElementById('password');
+    const passError = document.getElementById('passError');
+
+    function hasSpecialChar(s) {
+        if (!s) return false;
+        return /[^A-Za-z0-9]/.test(s);
     }
 
-    // Toggle mobile menu
-    mobileMenuBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        navbarCenter.classList.toggle('mobile-visible');
-    });
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function () {
+            if (passwordInput.value === '') {
+                if (passError) passError.textContent = '';
+                return;
+            }
+            if (!hasSpecialChar(passwordInput.value)) {
+                if (passError) passError.textContent = 'Password should include at least one special character.';
+            } else {
+                if (passError) passError.textContent = '';
+            }
+        });
+    }
+})();
 
-    // Close menu when clicking outside
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.navbar-center') && !e.target.closest('.mobile-menu-btn')) {
-            navbarCenter.classList.remove('mobile-visible');
+
+let btn = document.getElementById("themebtn");
+if (btn) {
+    btn.addEventListener("click", function () {
+        console.log(btn)
+        document.body.classList.toggle("dark-mode");
+        if (document.body.classList.contains("dark-mode")) {
+            btn.innerText = "Dark Mode";
+        } else {
+            btn.innerText = "Light Mode";
         }
     });
-
-    // Handle dropdown on mobile
-    navItems.forEach(item => {
-        const link = item.querySelector('.nav-link');
-        const dropdown = item.querySelector('.dropdown-content');
-
-        if (link && dropdown) {
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 768) {
-                    e.preventDefault();
-                    const isOpen = dropdown.style.display === 'block';
-                    
-                    // Close all other dropdowns
-                    document.querySelectorAll('.dropdown-content').forEach(d => {
-                        if (d !== dropdown) d.style.display = 'none';
-                    });
-                    
-                    // Toggle current dropdown
-                    dropdown.style.display = isOpen ? 'none' : 'block';
-                }
-            });
-        }
-    });
-
-    // Handle window resize
-    window.addEventListener('resize', updateMobileMenu);
-    
-    // Initialize
-    updateMobileMenu();
-});
+}

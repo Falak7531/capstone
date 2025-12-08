@@ -8,6 +8,23 @@
     width: 100%;
 }
 
+.darkmode{
+    background: black ;
+    color: white ;
+}
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --header-bg: #ffffff;
+    --upstox-purple: #6c36a9;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+
+
 :root {
     --upstox-purple: #6c36a9;
     --bg-color: #ffffff;
@@ -20,16 +37,6 @@
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-[data-theme="dark"] {
-    --bg-color: #1a1a1a;
-    --text-color: #f0f0f0;
-    --card-bg: #2d2d2d;
-    --border-color: #444444;
-    --header-bg: #1a1a1a;
-    --timeline-bg: #2d2d2d;
-    --timeline-line: #444444;
-    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
 
 body {
     background-color: var(--bg-color);
