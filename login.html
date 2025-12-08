@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6c36a9">
+    <title>Login - Upstox</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: var(--upstox-purple);
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        .login-header p {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--upstox-purple);
+            box-shadow: 0 0 0 2px rgba(108, 54, 169, 0.2);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forgot-password {
+            color: var(--upstox-purple);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            opacity: 0.8;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--upstox-purple);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .login-button:hover {
+            background-color: #5b2d91;
+            transform: translateY(-1px);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: var(--border-color);
+            z-index: -1;
+        }
+
+        .divider span {
+            background-color: var(--card-bg);
+            padding: 0 15px;
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .signup-link a {
+            color: var(--upstox-purple);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 30px 20px;
+                padding: 25px;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Include the same header as home.html -->
+    <header>
+        <div class="navbar flex">
+            <div class="navbar-left flex">
+                <a href="home.html" class="logo">upstox</a>
+            </div>
+            <div class="navbar-right flex">
+                <a href="#" class="demat-botton">Open Demat Account</a>
+                <a href="#" class="signin-botton">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to access your Upstox account</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email or Mobile Number</label>
+                <input type="text" id="email" class="form-control" placeholder="Enter your email or mobile number" required>
+                <div class="error-message" id="emailError">Please enter a valid email or mobile number</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+            
+            <div class="form-footer">
+                <label class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="login-button">Sign In</button>
+            
+            <div class="divider">
+                <span>OR</span>
+            </div>
+            
+            <div class="signup-link">
+                Don't have an account? <a href="#">Sign up</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+
+            // Validate email/phone
+            function validateEmail(value) {
+                // Simple email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                // Simple phone validation (10 digits)
+                const phoneRegex = /^\d{10}$/;
+                return emailRegex.test(value) || phoneRegex.test(value);
+            }
+
+            // Validate password
+            function validatePassword(value) {
+                return value.length >= 6;
+            }
+
+            // Show error
+            function showError(element, message) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+
+            // Hide error
+            function hideError(element) {
+                element.style.display = 'none';
+            }
+
+            // Form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                const emailValue = emailInput.value.trim();
+                const passwordValue = passwordInput.value.trim();
+
+                // Reset errors
+                hideError(emailError);
+                hideError(passwordError);
+
+                // Validate email/phone
+                if (!emailValue) {
+                    showError(emailError, 'Email or mobile number is required');
+                    emailInput.focus();
+                    isValid = false;
+                } else if (!validateEmail(emailValue)) {
+                    showError(emailError, 'Please enter a valid email or 10-digit mobile number');
+                    emailInput.focus();
+                    isValid = false;
+                }
+
+                // Validate password
+                if (!passwordValue) {
+                    showError(passwordError, 'Password is required');
+                    if (isValid) passwordInput.focus();
+                    isValid = false;
+                } else if (!validatePassword(passwordValue)) {
+                    showError(passwordError, 'Password must be at least 6 characters');
+                    if (isValid) passwordInput.focus();
+                    isValid = false;
+                }
+
+                // If form is valid, you can submit it
+                if (isValid) {
+                    // Here you would typically make an API call to your backend
+                    console.log('Form submitted:', {
+                        email: emailValue,
+                        password: passwordValue,
+                        rememberMe: document.getElementById('rememberMe').checked
+                    });
+                    
+                    // For demo purposes, show success message
+                    alert('Login successful!');
+                    // Redirect to dashboard or home page
+                    // window.location.href = 'dashboard.html';
+                }
+            });
+
+            // Real-time validation
+            emailInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    hideError(emailError);
+                } else if (!validateEmail(this.value.trim())) {
+                    showError(emailError, 'Please enter a valid email or 10-digit mobile number');
+                } else {
+                    hideError(emailError);
+                }
+            });
+
+            passwordInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    hideError(passwordError);
+                } else if (!validatePassword(this.value.trim())) {
+                    showError(passwordError, 'Password must be at least 6 characters');
+                } else {
+                    hideError(passwordError);
+                }
+            });
+        });
+    </script>
+
+    <script src="theme.js"></script>
+</body>
+</html>
