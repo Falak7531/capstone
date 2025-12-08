@@ -8,9 +8,16 @@
     width: 100%;
 }
 
-.darkmode{
+.dark-mode{
     background: black ;
     color: white ;
+}
+.dark-mode .navbar{
+    background-color: black;
+    color: white;
+}
+.dark-mode .nav-link{
+    color: white;
 }
 
 :root {
@@ -763,4 +770,7 @@ body {
   color:#c9bfe0;
   padding:4px 6px;
 }
+
+
+
 
